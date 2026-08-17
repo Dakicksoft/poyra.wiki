@@ -1,0 +1,1 @@
+Poyra — Türkiye'nin açık kaynak ödeme mühendisliği platformu · [AGPL-3.0](https://github.com/Dakicksoft/poyra/blob/main/LICENSE) · Güvenlik açığı için: [özel bildirim](https://github.com/Dakicksoft/poyra/security/advisories/new)
