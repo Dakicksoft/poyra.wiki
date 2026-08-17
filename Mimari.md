@@ -79,9 +79,9 @@ poyra/
 
 ## Test piramidi
 
-900 test, dört katman:
+1.111 test, dört katman:
 
-- **508 birim** — konnektör hash'leri, TOTP RFC 6238 vektörleri, taksit
+- **719 birim** — konnektör hash'leri, TOTP RFC 6238 vektörleri, taksit
   matematiği, EMV QR, yeniden tahsilat politikası ve konnektör uyum kiti.
 - **37 mimari/PCI bekçisi** — modül sınırı, CVV sütunu yokluğu, düz PAN taraması.
 - **334 entegrasyon** — gerçek PG 18 + gerçek HTTP webhook alıcısı +
@@ -89,6 +89,6 @@ poyra/
 - **21 E2E** — gerçek tarayıcı (Playwright): interaktif adalar, TOTP 2FA
   yolculuğu, tehlikeli aksiyon onayı, mobil çekmece, yazdırma stilleri.
 
-Kapsam: satır %85,6 · dal %59,4 · metot %93,2. Kapsam kapısı bir hedef değil
+Kapsam: satır %80,7 · dal %54,3 · metot %90. Kapsam kapısı bir hedef değil
 **gerileme** kapısıdır: testsiz kod eklenince oran düşer ve PR kırılır.
 Ayrıca Stryker.NET ile mutasyon testi elle tetiklenir (`./scripts/mutasyon.sh`).
