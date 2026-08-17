@@ -1,11 +1,44 @@
 # Kurulum
 
-## Geliştirme ortamı
+## Geliştirme ortamı — tek komut (.NET Aspire)
 
-**Gereksinimler:** [.NET 10 SDK](https://dotnet.microsoft.com/download) · Docker (Compose ile)
+**Gereksinimler:** [.NET 10 SDK](https://dotnet.microsoft.com/download) · Docker
 
 ```bash
 git clone https://github.com/Dakicksoft/poyra.git && cd poyra
+dotnet run --project src/Poyra.AppHost
+```
+
+Bu komut Postgres 18'i, API'yi, Panel'i ve Checkout'u birlikte ayağa kaldırır.
+
+| Kaynak | Adres |
+|---|---|
+| **Aspire panosu** | http://localhost:15080 (konsolda tek kullanımlık giriş bağlantısı yazar) |
+| API | http://localhost:5080 — Scalar dokümantasyonu: `/docs` · sağlık: `/health/live`, `/health/ready` |
+| Panel | http://localhost:5090 |
+| Checkout | http://localhost:5095/l/{slug} |
+| Postgres 18 | localhost:5442 (`poyra` sahip rolü + `poyra_app` uygulama rolü) |
+
+### AppHost neyi garanti eder?
+
+1. **Sıra:** Postgres ayağa kalkar → `docker/initdb` betikleri `poyra_app` rolünü açar →
+   API şemayı uygular → Panel/Checkout ancak API sağlıklı olunca başlar.
+2. **İki rollü veritabanı:** uygulamalar `poyra_app` (NOBYPASSRLS) ile bağlanır;
+   sahip rol `poyra` yalnız migration koşar. İki katmanlı işyeri izolasyonu
+   geliştirmede de gerçek koşullarda çalışır.
+3. **Adresler koddan üretilir:** üç host'un birbirine verdiği mutlak adresler
+   (`Poyra__PublicBaseUrl`, `Poyra__CheckoutBaseUrl`, `Poyra__PanelBaseUrl`)
+   Aspire uç noktalarından gelir; elle yazılan localhost portu kalmaz.
+4. **Tek ekran:** günlük, iz (OpenTelemetry) ve sağlık durumu panoda birleşir.
+
+Tanım tek dosyadadır: [src/Poyra.AppHost/Program.cs](https://github.com/Dakicksoft/poyra/blob/main/src/Poyra.AppHost/Program.cs).
+
+> **Not:** Aspire üretim aracı değildir — üretim kurulumu `docker-compose.prod.yml`
+> iledir (aşağıda).
+
+## Aspire'sız kurulum (eski yol)
+
+```bash
 docker compose up -d                      # Postgres 18 (localhost:5442) + poyra_app rolü
 dotnet run --project src/Poyra.Api        # Development: migration'ları açılışta kendisi uygular
 ```
@@ -17,11 +50,8 @@ dotnet run --project src/Poyra.Panel      # işyeri paneli
 dotnet run --project src/Poyra.Checkout   # müşteriye bakan ödeme sayfası
 ```
 
-| Servis | Adres |
-|---|---|
-| API | http://localhost:5080 — Scalar dokümantasyonu: `/docs` · sağlık: `/health/live`, `/health/ready` |
-| Panel | http://localhost:5090 |
-| Checkout | http://localhost:5095/l/{slug} |
+İkisi **aynı anda** çalıştırılmaz: hem compose hem Aspire 5442 portunu ister.
+Aspire kendi veri hacmini (`poyra-aspire-pgdata`) kullanır — compose'daki veriniz ayrı durur.
 
 ## İlk işyeri ve ilk ödeme
 

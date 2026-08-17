@@ -13,7 +13,7 @@ valör kaç gün gecikti ve bu kaç liraya mal oldu?
 
 | Sayfa | İçerik |
 |---|---|
-| [[Kurulum]] | Geliştirme ortamı, ilk işyeri + ilk ödeme, üretim (self-host) özeti |
+| [[Kurulum]] | **Tek komutla geliştirme ortamı (Aspire)**, ilk işyeri + ilk ödeme, üretim (self-host) özeti |
 | [[Konnektörler]] | 21 konnektör / üç aile, sertifikasyon durumu, yeni banka ekleme |
 | [[Mimari]] | Dört ilke, çözüm yapısı, üç host + tek veritabanı modeli |
 | [[SSS]] | Lisans, PCI kapsamı, sertifikasyon, self-host hakkında sık sorulanlar |
@@ -21,6 +21,7 @@ valör kaç gün gecikti ve bu kaç liraya mal oldu?
 
 ## Hızlı bağlantılar
 
+- 📚 **[Dokümantasyon sitesi](https://poyra-docs.dakicksoft.com/)** — ürün, akış, muhasebe ve kurulum dokümanlarının tamamı
 - 📖 [README](https://github.com/Dakicksoft/poyra#readme) — ürünün tam hikâyesi, ekran görüntüleri ve rakip karşılaştırması
 - 🔐 [Güvenlik politikası (SECURITY.md)](https://github.com/Dakicksoft/poyra/blob/main/SECURITY.md) — açık bildirimi tek kanaldan: [Security Advisories](https://github.com/Dakicksoft/poyra/security/advisories/new)
 - 🗺️ [Yol haritası](https://github.com/Dakicksoft/poyra#yol-haritas%C4%B1)
