@@ -29,7 +29,11 @@ Bu komut Postgres 18'i, API'yi, Panel'i ve Checkout'u birlikte ayağa kaldırır
 3. **Adresler koddan üretilir:** üç host'un birbirine verdiği mutlak adresler
    (`Poyra__PublicBaseUrl`, `Poyra__CheckoutBaseUrl`, `Poyra__PanelBaseUrl`)
    Aspire uç noktalarından gelir; elle yazılan localhost portu kalmaz.
-4. **Tek ekran:** günlük, iz (OpenTelemetry) ve sağlık durumu panoda birleşir.
+4. **Tek ekran:** günlük, iz ve ölçüm panoda birleşir — **üçü de** (API, Panel,
+   Checkout) OpenTelemetry ile kendi izlerini gönderir. Telemetri uygulamaların
+   kendi kurulumundadır, Aspire'a bağımlı değildir: dışa aktarıcı yalnız
+   `OTEL_EXPORTER_OTLP_ENDPOINT` tanımlıysa devreye girer, bu yüzden üretimde de
+   kendi koleksiyoncunuza aynı şekilde akar.
 
 Tanım tek dosyadadır: [src/Poyra.AppHost/Program.cs](https://github.com/Dakicksoft/poyra/blob/main/src/Poyra.AppHost/Program.cs).
 
