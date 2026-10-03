@@ -14,7 +14,7 @@ valör kaç gün gecikti ve bu kaç liraya mal oldu?
 | Sayfa | İçerik |
 |---|---|
 | [[Kurulum]] | **Tek komutla geliştirme ortamı (Aspire)**, ilk işyeri + ilk ödeme, üretim (self-host) özeti |
-| [[Konnektörler]] | 21 konnektör / üç aile, sertifikasyon durumu, yeni banka ekleme |
+| [[Konnektörler]] | 22 konnektör / üç aile, sertifikasyon durumu, yeni banka ekleme |
 | [[Mimari]] | Dört ilke, çözüm yapısı, üç host + tek veritabanı modeli |
 | [[SSS]] | Lisans, PCI kapsamı, sertifikasyon, self-host hakkında sık sorulanlar |
 | [[Katkı Rehberi]] | Kod kuralları, test beklentisi, commit düzeni |
