@@ -33,6 +33,7 @@ da geçerlidir — CCPayment tek konnektördür ama arkasında yedi marka vardı
 | `parampos` | ParamPos (TurkPos) — SOAP/XML |
 | `ahlpay` | AHL Pay |
 | `paytr` | PayTR |
+| `lidio` | Lidio |
 
 ## E-ihracat ve test
 
